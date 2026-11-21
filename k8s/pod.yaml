@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+name: workload-console-pod
+labels:
+app: workload-console
+tier: frontend
+spec:
+containers:
+- name: workload-console
+  image: workload-console:v1
+  imagePullPolicy: Never
+  ports:
+    - containerPort: 7080
+      protocol: TCP

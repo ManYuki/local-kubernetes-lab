@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Workload Runtime Console</title>
+<style>
+:root {
+  --bg: #0b1020;
+  --surface: #131b31;
+  --surface-alt: #18223d;
+  --text: #eef2ff;
+  --muted: #9aa7c7;
+  --accent: #38bdf8;
+  --accent-2: #34d399;
+  --border: rgba(148, 163, 184, 0.16);
+}
+body.light {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-alt: #eef3f9;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --accent-2: #059669;
+  --border: rgba(15, 23, 42, 0.12);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 40%), var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 2.5rem 1.25rem;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+.container { max-width: 920px; margin: 0 auto; }
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.14);
+  color: var(--accent-2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 10px var(--accent-2);
+}
+button {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.55rem 0.95rem;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); }
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+h1 { font-size: clamp(1.6rem, 3.2vw, 2.35rem); letter-spacing: -0.02em; margin-bottom: 0.65rem; }
+.subtitle { color: var(--muted); line-height: 1.6; max-width: 66ch; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.35rem;
+}
+.card-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+.card-value { font-size: 1.15rem; font-weight: 700; color: var(--accent); margin-bottom: 0.35rem; }
+.card-meta { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
+.panel {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+code { color: var(--text); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="topbar">
+  <span class="badge"><span class="dot"></span>Pod Workload Active</span>
+  <button id="themeToggle" type="button" onclick="toggleTheme()">Switch Theme</button>
+</div>
+
+<section class="hero">
+  <h1>Containerized Web Service on Local Kubernetes</h1>
+  <p class="subtitle">
+    Served from a lightweight Nginx container running inside a Kubernetes Pod. Designed for inspecting
+    pod lifecycle behavior, container logs, service routing, and resource boundaries.
+  </p>
+</section>
+
+<div class="grid">
+  <div class="card">
+    <div class="card-label">Execution Unit</div>
+    <div class="card-value">Kubernetes Pod</div>
+    <div class="card-meta">Shares network namespace and lifecycle across scheduled containers.</div>
+  </div>
+  <div class="card">
+    <div class="card-label">HTTP Listener</div>
+    <div class="card-value">Port 7080</div>
+    <div class="card-meta">Configured on an unprivileged non-root Nginx listener port.</div>
+  </div>
+  <div class="card">
+    <div class="card-label">Runtime Posture</div>
+    <div class="card-value">Slim / Hardened</div>
+    <div class="card-meta">Minimal Alpine base image with clean static asset delivery.</div>
+  </div>
+</div>
+
+<div class="panel">
+  <div>Host Header: <code id="hostName">loading...</code></div>
+  <div>Client Viewport: <code id="viewportSize">loading...</code></div>
+</div>
+</div>
+
+<script>
+document.getElementById("hostName").textContent = window.location.host || "localhost:7080";
+function updateViewport() {
+  document.getElementById("viewportSize").textContent = `${window.innerWidth}x${window.innerHeight}`;
+}
+function toggleTheme() {
+  document.body.classList.toggle("light");
+}
+updateViewport();
+window.addEventListener("resize", updateViewport);
+</script>
+</body>
+</html>
