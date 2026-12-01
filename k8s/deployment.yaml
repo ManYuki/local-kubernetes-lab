@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: workload-console-deployment
+  labels:
+    app: workload-console
+    tier: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: workload-console
+  template:
+    metadata:
+      labels:
+        app: workload-console
+        tier: frontend
+    spec:
+      containers:
+        - name: workload-console
+          image: workload-console:v1
+          imagePullPolicy: Never
+          ports:
+            -  containerPort: 7080
