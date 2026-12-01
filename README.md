@@ -4,16 +4,17 @@ A hands-on local Kubernetes reference project running on a single-node Minikube 
 
 ## Architecture & Workflow
 
-```text
+```
 Workstation (Ubuntu / Docker / kubectl)
   └── Minikube Cluster (Docker driver)
         └── default namespace
               ├── workload-console-pod (Pod -> port 7080)
               ├── workload-console-deployment (Deployment, 2 replicas -> port 7080)
-              └── workload-console-service (Service, NodePort 80:30080/TCP -> targetPort 7080)```
+              └── workload-console-service (Service, NodePort 80:30080/TCP -> targetPort 7080)
+```
 
-# Repository Structure
-
+## Repository Structure
+```
 local-kubernetes-lab/
 ├── app/
 │   ├── Dockerfile
@@ -26,7 +27,7 @@ local-kubernetes-lab/
 ├── .gitignore
 ├── PROJECT_NOTES.md
 └── README.md
-
+```
 
 ## Prerequisites
 
