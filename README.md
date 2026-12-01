@@ -10,9 +10,9 @@ Workstation (Ubuntu / Docker / kubectl)
         └── default namespace
               ├── workload-console-pod (Pod -> port 7080)
               ├── workload-console-deployment (Deployment, 2 replicas -> port 7080)
-              └── workload-console-service (Service, NodePort 80:30080/TCP -> targetPort 7080)
+              └── workload-console-service (Service, NodePort 80:30080/TCP -> targetPort 7080)```
 
-## Repository Structure
+# Repository Structure
 
 local-kubernetes-lab/
 ├── app/
