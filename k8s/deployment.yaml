@@ -2,6 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: workload-console-deployment
+  namespace: workload-console-ns
   labels:
     app: workload-console
     tier: frontend
@@ -21,4 +22,33 @@ spec:
           image: workload-console:v1
           imagePullPolicy: Never
           ports:
-            -  containerPort: 7080
+            - containerPort: 7080
+              protocol: TCP
+          envFrom:
+            - configMapRef:
+                name: workload-console-config
+          env:
+            - name: CONSOLE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: workload-console-secret
+                  key: CONSOLE_API_KEY
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 7080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 7080
+            initialDelaySeconds: 10
+            periodSeconds: 10

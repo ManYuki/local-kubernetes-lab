@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: workload-console-config
+  namespace: workload-console-ns
+data:
+  APP_ENV: "local-lab"
+  LISTEN_PORT: "7080"
